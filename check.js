@@ -84,6 +84,15 @@ const hit = line => { const m = matchItem(line); return m ? RULES.items[m.index]
 // Lines as OCR actually returns them: stray punctuation, dropped letters, quantities.
 check('clean line', hit('Source of Wisdom x2'), 'Source of Wisdom');
 check('leading icon noise', hit('| @ Blessing Stone  x15'), 'Blessing stone');
+// The game prints both names in the same storage page, and the plain name sits
+// inside the Brilliant one. Merging them sold 53 Brilliant stones at the cheap
+// tier before anyone noticed; the matcher must take the earliest intact name.
+check('the Brilliant stone is not swallowed by the plain one',
+  hit('| @ Brilliant Blessing Stone  x2'), 'Brilliant Blessing Stone');
+check('and the plain stone still matches itself',
+  hit('Blessing Stone  x1'), 'Blessing stone');
+check('they are two priced items, not one',
+  RULES.items.filter(i => i.name.toLowerCase().includes('blessing')).length, 2);
 check('lowercased and punctuated', hit('forgotten remnant, x 40'), 'Forgotten Remnant');
 check('partial word dropped', hit('Brilliant Pitchblack  x1'), 'Brilliant Pitchblack chest');
 check('unrelated UI text is ignored', hit('Guild Storage  12/100'), null);

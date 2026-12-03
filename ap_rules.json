@@ -337,7 +337,14 @@
       "channel": "blessing",
       "name": "Blessing stone",
       "method": "fixed",
-      "price": 10,
+      "price": 25,
+      "unit": "per stone"
+    },
+    {
+      "channel": "blessing",
+      "name": "Brilliant Blessing Stone",
+      "method": "fixed",
+      "price": 25,
       "unit": "per stone"
     },
     {
