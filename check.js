@@ -427,5 +427,35 @@ console.log('Copy that quotes the rules');
     /relists at the minimum as fixed price/.test(post), false);
 }
 
+
+console.log('\nVault noise');
+{
+  const bid = grab('function readBidding', '\n}');
+  const vault = grab('function buildVault', '\n}\n');
+  const css = grab('@media (max-width:620px)', '\n  }');
+
+  // 328 of 686 rows wore a red warning because settled history was measured
+  // against today's prices. Red has to mean something.
+  check('only a row still open is checked against the minimum',
+    /if\(open && known && price/.test(bid), true);
+  check('loot handed to the guild leader is not called a billing hole',
+    /r\.Winner !== RULES\.guild_leader/.test(bid), true);
+  check('the leader is named in the rules, not in the page',
+    typeof RULES.guild_leader, 'string');
+
+  // 560 settled rows made the page 38,000px tall.
+  check('the vault shows open rows plus a slice of history',
+    /sorted\.slice\(0, openCount \+ VAULT_SETTLED_SHOWN\)/.test(vault), true);
+  check('and the rest is one click away',
+    /VAULT_ALL = true/.test(vault), true);
+
+  // display:contents made every child of a cell its own grid item, so a cell
+  // with a name and a warning knocked every later label out of step.
+  check('phone cards do not rely on display:contents',
+    /display:contents;/.test(css), false);
+  check('each cell is its own label and value line instead',
+    /\.scroll tbody td{\s*display:flex/.test(css), true);
+}
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

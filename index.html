@@ -191,6 +191,9 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
   tr.settled td{color:var(--dim)}
   tr.settled td:first-child{box-shadow:inset 2px 0 0 var(--line)}
   tr.due td:first-child{box-shadow:inset 2px 0 0 var(--gold)}
+  .linkish{background:none; border:0; padding:6px 0; color:var(--gold); cursor:pointer;
+    font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-decoration:underline}
+  .linkish:hover{color:var(--text)}
   .flag{display:block; font-family:var(--mono); font-size:10.5px; color:var(--crimson); margin-top:3px}
   .tick{font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--sage); display:block}
   .tick.no{color:var(--faint)}
@@ -278,18 +281,27 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
     .scroll thead{display:none}
     .scroll tbody{display:block}
     .scroll tbody tr{
-      display:grid; grid-template-columns:auto 1fr; gap:4px 14px;
+      display:block;
       border:1px solid var(--line); background:var(--surface);
       padding:12px 14px; margin-bottom:10px;
     }
+    /* One label+value line per cell. display:contents read more neatly but made
+       every child of a cell its own grid item, so a cell carrying a name AND a
+       warning pushed every later label out of step with its own value. */
     .scroll tbody td{
-      display:contents; box-shadow:none; padding:0;
+      display:flex; flex-wrap:wrap; align-items:baseline;
+      gap:2px 12px; padding:3px 0; box-shadow:none;
     }
     .scroll tbody td::before{
       content:attr(data-label);
+      flex:0 0 6.5em;
       font-family:var(--mono); font-size:10px; letter-spacing:.14em; text-transform:uppercase;
-      color:var(--faint); padding-top:2px;
+      color:var(--faint);
     }
+    /* Notes and warnings take their own line rather than crowding the value. */
+    .scroll tbody td .flag,
+    .scroll tbody td .ev-note,
+    .scroll tbody td .tick{flex:1 0 100%}
     .scroll tbody td[data-label=""]::before{content:none}
     .scroll tbody td.num{text-align:left}
     .scroll tbody tr.afford, .scroll tbody tr.due{box-shadow:inset 2px 0 0 var(--gold)}
@@ -1450,10 +1462,17 @@ function readBidding(rows){
     const open = /available/i.test(r.Status) && !/unavailable/i.test(r.Status);
 
     const flags = [];
-    if(known && price && price < itemCost(known) * qty)
+    // Settled rows are history. They were priced under the rules as those
+    // rules stood that week, so measuring them against today's prices painted
+    // 328 of 686 rows red and made the colour mean nothing. Only a row that is
+    // still open can still be put right.
+    if(open && known && price && price < itemCost(known) * qty)
       flags.push('below the ' + (itemCost(known) * qty) + ' AP minimum in the rules');
     if(paid && price && paid < price) flags.push('winning bid is under the asking price');
-    if(r.Winner && !paid) flags.push('winner recorded with no winning bid');
+    // Loot nobody bid on goes to the guild leader with no bid recorded. That is
+    // the posted rule working, not a billing hole.
+    if(r.Winner && !paid && r.Winner !== RULES.guild_leader)
+      flags.push('winner recorded with no winning bid');
 
     return {
       row: r._row,
@@ -1524,6 +1543,9 @@ async function loadRoster(){
   }
 }
 
+let VAULT_ALL = false;
+const VAULT_SETTLED_SHOWN = 30;
+
 function buildVault(){
   const tb = document.querySelector('#vault-table tbody');
   const sub = document.getElementById('vault-sub');
@@ -1548,7 +1570,13 @@ function buildVault(){
       + (due ? ` ${due} past their close and waiting on an officer.` : '')
     : `Nothing open. ${LISTINGS.length} settled.`;
 
-  for(const l of sorted){
+  // 560 settled rows made this page 38,000px tall, so the history is folded
+  // away behind one click. Everything still open is always shown.
+  const openCount = sorted.filter(l => l.open).length;
+  const shown = VAULT_ALL ? sorted : sorted.slice(0, openCount + VAULT_SETTLED_SHOWN);
+  const hidden = sorted.length - shown.length;
+
+  for(const l of shown){
     const tr = el('tr');
     if(l.due) tr.classList.add('due');
     else if(!l.open) tr.classList.add('settled');
@@ -1586,6 +1614,17 @@ function buildVault(){
 
     tb.appendChild(tr);
   }
+
+  if(hidden > 0){
+    const tr = el('tr'), td = el('td');
+    td.colSpan = 5;
+    const more = el('button', 'linkish', 'Show the other ' + fmt(hidden) + ' settled');
+    more.type = 'button';
+    more.onclick = () => { VAULT_ALL = true; buildVault(); };
+    td.appendChild(more);
+    tr.appendChild(td); tb.appendChild(tr);
+  }
+
   labelCells('#vault-table');
 }
 

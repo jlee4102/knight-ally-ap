@@ -1,6 +1,7 @@
 {
   "_comment": "Night Crows Activity Point (AP) rules. Source of truth: 'Night Crows Activity Point System' doc, Oct 4 2026. All times are server time.",
   "balance_cap": 2500,
+  "guild_leader": "NC | Legacy",
   "events": {
     "crusade_dominion": {
       "label": "Crusade / Dominion (union war)",
