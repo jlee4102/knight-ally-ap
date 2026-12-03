@@ -753,7 +753,7 @@ function buildStatic(){
 
 // Self-check: the rules file must still produce the two headline figures the system was designed around.
 function checkDrift(){
-  const expect = [[baselineWeek(), 1028, 'full week'], [scheduledWeek(), 575, 'scheduled only']];
+  const expect = [[baselineWeek(), 1078, 'full week'], [scheduledWeek(), 625, 'scheduled only']];
   const off = expect.filter(([got, want]) => got !== want);
   if(!off.length) return;
   const w = el('div','warn');

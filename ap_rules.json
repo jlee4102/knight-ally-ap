@@ -28,7 +28,7 @@
     },
     "guild_dungeon": {
       "label": "Guild Dungeon run (Kodshee, Tiarak, Antimeness)",
-      "base_ap": 50,
+      "base_ap": 100,
       "per_week": 1,
       "schedule": "weekly; resets Monday 4:00",
       "type": "pve",
