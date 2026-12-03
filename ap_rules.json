@@ -32,10 +32,8 @@
       "per_week": 1,
       "schedule": "weekly; resets Monday 4:00",
       "type": "pve",
-      "win_bonus": {
-        "ap": 20,
-        "status": "live in Chielo"
-      }
+      "auto_result": true,
+      "note": "settles itself when check-in closes: no WIN/LOSE button and no win bonus. Event Logs shows 12 runs out of 12 paying base only."
     },
     "epic_dungeon": {
       "label": "Epic Dungeon boss (ED 90 or ED 110)",

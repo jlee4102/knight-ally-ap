@@ -1568,7 +1568,10 @@ function buildVault(){
   sub.textContent = open
     ? `${open} open, ${LISTINGS.length - open} settled.`
       + (due ? ` ${due} past their close and waiting on an officer.` : '')
-    : `Nothing open. ${LISTINGS.length} settled.`;
+    // A bare "nothing open" is a dead end. Say when the next lot appears,
+    // reading the cycle from the rules so it cannot go stale here.
+    : `Nothing open. ${LISTINGS.length} settled. `
+      + (RULES.weekly_cycle?.[0] || 'The next loot post follows the Guild Dungeon run.');
 
   // 560 settled rows made this page 38,000px tall, so the history is folded
   // away behind one click. Everything still open is always shown.

@@ -71,6 +71,16 @@ check('every cap is a whole number of at least one',
   RULES.items.filter(i => 'max_qty' in i && !(Number.isInteger(i.max_qty) && i.max_qty >= 1))
     .map(i => i.name), []);
 check('scheduled events alone are 625 AP', sched, 625);
+// Guild Dungeon settles itself the moment check-in closes, so there is no WIN
+// button to press. The rules promised a +20 bonus anyway, and the earning
+// calculator added it; Event Logs shows 12 runs out of 12 paying base only.
+for(const [key, ev] of Object.entries(RULES.events))
+  if(ev.auto_result)
+    check(`${key} settles itself, so it offers no win bonus`, !!ev.win_bonus, false);
+check('an empty vault says what happens next, from the rules',
+  /RULES.weekly_cycle/.test(grab('function buildVault', String.fromCharCode(10)+'}'+String.fromCharCode(10))), true);
+check('one event settles itself today',
+  Object.values(RULES.events).filter(e => e.auto_result).length, 1);
 // The rule is stated in prose in the config; this is what enforces it.
 check('no price exceeds one week of full activity',
   RULES.items.filter(i => (i.price ?? i.min_bid ?? i.min_per_unit) > full).map(i => i.name), []);
