@@ -1095,9 +1095,12 @@ async function readScreenshot(file){
     // A row the rules have no price for used to vanish without trace, which is why
     // a screenshot of 29 things could quietly become 8. Every row is accounted for
     // now: priced, known to be the leader's, or named back as unrecognised.
+    // The never-list wins over a fuzzy match. "Forgotten Transcendent's Remnant"
+    // carries every word of the priced "Forgotten Remnant", so without this it
+    // would be posted at 10 AP - a drop the guild never sells, sold cheap.
     const seen = rows.map(r => ({...r, m: matchItem(r.text), skip: notForSale(r.text)}));
-    const matched = seen.filter(r => r.m);
-    const held = [...new Set(seen.filter(r => !r.m && r.skip).map(r => r.skip))];
+    const matched = seen.filter(r => r.m && !r.skip);
+    const held = [...new Set(seen.filter(r => r.skip).map(r => r.skip))];
     const unknown = [...new Set(seen.filter(r => !r.m && !r.skip).map(r => itemish(r.text)).filter(Boolean))];
     reportUnknown(unknown, held);
     if(!matched.length){

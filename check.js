@@ -192,13 +192,13 @@ check('a golden fragment is not mistaken for gold',
 
 check('an alias reaches the item it belongs to', (() => {
   // Set and put back exactly as it was: deleting the key would wipe a real alias.
-  const gear = RULES.items.find(i => i.channel === 'gear-mats-apply');
-  const had = gear.aliases;
-  gear.aliases = ['Reinforced Gear Material Pouch'];
-  const got = hit('Reinforced Gear Material Pouch (Bound)');
-  if(had) gear.aliases = had; else delete gear.aliases;
+  const it = RULES.items.find(i => i.name === 'Source of Wisdom');
+  const had = it.aliases;
+  it.aliases = ['Tome of Accumulated Wisdom'];
+  const got = hit('Tome of Accumulated Wisdom (Bound)');
+  if(had) it.aliases = had; else delete it.aliases;
   return got;
-})(), 'Gear material');
+})(), 'Source of Wisdom');
 
 console.log('\nBalances');
 // One eval: a const declared in its own eval call does not leak to the next one.
@@ -466,6 +466,27 @@ console.log('\nVault noise');
   check('each cell is its own label and value line instead',
     /\.scroll tbody td{\s*display:flex/.test(css), true);
 }
+
+console.log('\nNever listed');
+// Loot with no price must be named as the leader's, not matched to whatever
+// priced item shares its words. Every one of these is a drop seen in storage.
+check('the unpriced drops are all recognised as never listed',
+  ["Forgotten Transcendent's Remnant (Bound)", 'Brilliant Armor Refinement Stone',
+   'Brilliant Accessory Refinement Stone (Bound)', 'Golden Necklace Insignia Fragment',
+   'Golden Ring Insignia Fragment (Bound)', 'Magical Rune Slate', 'Diamond   2,100']
+    .filter(n => !notForSale(n)), []);
+// This one carries every word of the priced "Forgotten Remnant", so the matcher
+// does claim it. The never-list has to win, or it posts at 10 AP.
+check('a never-listed drop that the matcher does claim is still not priced',
+  [hit("Forgotten Transcendent's Remnant (Bound)"),
+   !!notForSale("Forgotten Transcendent's Remnant (Bound)")],
+  ['Forgotten Remnant', true]);
+check('the never-list beats the matcher in the screenshot pipeline',
+  grab('const seen = rows.map', 'reportUnknown')
+    .includes('matched = seen.filter(r => r.m && !r.skip)'), true);
+// Two rules sat unused for seven weeks and are gone; nothing should resurrect them.
+check('the rules that never sold anything are gone',
+  RULES.items.filter(i => ['Gear material', 'Epic T3 gear'].includes(i.name)), []);
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

@@ -193,7 +193,7 @@
         "Orb of Winds"
       ],
       "method": "auction",
-      "min_bid": 6,
+      "min_bid": 10,
       "bid_step": 10,
       "unit": "per orb",
       "max_qty": 25
@@ -205,7 +205,7 @@
         "Golden Cuirass Insignia Fragment"
       ],
       "method": "auction",
-      "min_bid": 10,
+      "min_bid": 25,
       "bid_step": 5,
       "unit": "per fragment"
     },
@@ -216,7 +216,7 @@
         "Golden Cape Insignia Fragment"
       ],
       "method": "auction",
-      "min_bid": 15,
+      "min_bid": 20,
       "bid_step": 5,
       "unit": "per fragment"
     },
@@ -309,7 +309,7 @@
         "Gear Crafting Material Selection Chest"
       ],
       "method": "auction",
-      "min_bid": 200,
+      "min_bid": 350,
       "bid_step": 25
     },
     {
@@ -329,7 +329,7 @@
       "channel": "source-of-wisdom",
       "name": "Source of Wisdom",
       "method": "auction",
-      "min_bid": 110,
+      "min_bid": 175,
       "bid_step": 25
     },
     {
@@ -363,40 +363,26 @@
       "max_qty": 1
     },
     {
-      "channel": "gear-mats-apply",
-      "name": "Gear material",
-      "method": "fixed",
-      "price": 4,
-      "unit": "per unit"
-    },
-    {
       "channel": "potential",
       "name": "Crystal of Liberation (Potential)",
       "method": "auction",
-      "min_bid": 4,
+      "min_bid": 8,
       "bid_step": 10,
       "unit": "per crystal",
       "max_qty": 20
     },
     {
-      "channel": "t3-gear-post",
-      "name": "Epic T3 gear",
-      "method": "auction",
-      "min_bid": 75,
-      "bid_step": 25
-    },
-    {
       "channel": null,
       "name": "Higher Arcane Scroll",
       "method": "fixed",
-      "price": 3,
+      "price": 5,
       "unit": "per scroll"
     },
     {
       "channel": "legend-scrolls",
       "name": "Superior Arcane Scroll",
       "method": "auction",
-      "min_bid": 40,
+      "min_bid": 50,
       "bid_step": 25,
       "unit": "per scroll"
     },
@@ -431,7 +417,14 @@
     "Belt of Exaltation",
     "Necklace of Honor",
     "Essence of Curses",
-    "Gold"
+    "Gold",
+    "Forgotten Transcendent's Remnant",
+    "Brilliant Armor Refinement Stone",
+    "Brilliant Accessory Refinement Stone",
+    "Golden Necklace Insignia Fragment",
+    "Golden Ring Insignia Fragment",
+    "Magical Rune Slate",
+    "Diamond"
   ],
   "auction_rules": {
     "duration_hours": 24,
