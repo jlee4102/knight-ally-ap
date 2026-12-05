@@ -372,7 +372,7 @@
       "max_qty": 20
     },
     {
-      "channel": "higher-scrolls",
+      "channel": null,
       "name": "Higher Arcane Scroll",
       "method": "fixed",
       "price": 5,
@@ -387,7 +387,7 @@
       "unit": "per scroll"
     },
     {
-      "channel": "aircraft-toolbox",
+      "channel": null,
       "name": "Master's Aircraft Toolbox",
       "method": "auction",
       "min_bid": 35,
@@ -395,7 +395,7 @@
       "unit": "each"
     },
     {
-      "channel": "essence-of-the-sky",
+      "channel": null,
       "name": "Essence of the Sky",
       "method": "fixed",
       "price": 25,

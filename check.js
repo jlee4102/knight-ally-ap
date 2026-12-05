@@ -498,8 +498,14 @@ check('the Weapon stone does not catch the Weapon Enhancement Scroll',
 check('and that scroll still prices as a scroll',
   RULES.items[matchItem('Brilliant Weapon Enhancement Scroll').index].name,
   'Brilliant Weapon Enhancement Scroll');
-check('every priced item now names a channel to claim it in',
-  RULES.items.filter(i => !i.channel).map(i => i.name), []);
+// The bot makes its own temporary channel per listing and deletes it after,
+// so this field is a signpost on the page, not something the bot reads. An
+// item without one is fine; an item pointing at a channel nobody created is
+// a lie on the page, which is why three invented ones were taken back out.
+check('no item points at a channel that was invented for it',
+  RULES.items.map(i => i.channel)
+    .filter(c => ['higher-scrolls','aircraft-toolbox','essence-of-the-sky'].includes(c)),
+  []);
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);
