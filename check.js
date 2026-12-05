@@ -25,7 +25,7 @@ console.log('AP totals');
 const full = Object.values(RULES.events).reduce((s, e) => s + e.base_ap * e.per_week, 0);
 const sched = ['crusade_dominion', 'gvg', 'guild_dungeon', 'epic_dungeon', 'world_boss']
   .reduce((s, k) => s + RULES.events[k].base_ap * RULES.events[k].per_week, 0);
-check('a full week of activity at the floor rates is 1,078 AP', full, 1078);
+check('a full week of activity at the floor rates is 1,218 AP', full, 1218);
 // Chielo pays caves, region and battlefield on a turnout ladder: fewer people
 // present, more AP each. Every level must have all three bands, in descending
 // order, ending at the base rate.
@@ -70,17 +70,16 @@ check('loot that never stacks can never leave a remainder',
 check('every cap is a whole number of at least one',
   RULES.items.filter(i => 'max_qty' in i && !(Number.isInteger(i.max_qty) && i.max_qty >= 1))
     .map(i => i.name), []);
-check('scheduled events alone are 625 AP', sched, 625);
-// Guild Dungeon settles itself the moment check-in closes, so there is no WIN
-// button to press. The rules promised a +20 bonus anyway, and the earning
-// calculator added it; Event Logs shows 12 runs out of 12 paying base only.
-for(const [key, ev] of Object.entries(RULES.events))
-  if(ev.auto_result)
-    check(`${key} settles itself, so it offers no win bonus`, !!ev.win_bonus, false);
+check('scheduled events alone are 765 AP', sched, 765);
+// Every event settles itself when check-in closes and pays as a win, so the
+// bonus is folded into base_ap and nothing is conditional on an outcome.
+check('no event still carries a conditional win bonus',
+  Object.keys(RULES.events).filter(k => RULES.events[k].win_bonus), []);
+check('and nothing waits on a result button any more',
+  Object.keys(RULES.events).filter(k => RULES.events[k].auto_result), []);
+check('guild dungeon still pays 100', RULES.events.guild_dungeon.base_ap, 100);
 check('an empty vault says what happens next, from the rules',
   /RULES.weekly_cycle/.test(grab('function buildVault', String.fromCharCode(10)+'}'+String.fromCharCode(10))), true);
-check('one event settles itself today',
-  Object.values(RULES.events).filter(e => e.auto_result).length, 1);
 // The rule is stated in prose in the config; this is what enforces it.
 check('no price exceeds one week of full activity',
   RULES.items.filter(i => (i.price ?? i.min_bid ?? i.min_per_unit) > full).map(i => i.name), []);

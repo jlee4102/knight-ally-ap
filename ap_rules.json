@@ -5,26 +5,17 @@
   "events": {
     "crusade_dominion": {
       "label": "Crusade / Dominion (union war)",
-      "base_ap": 110,
+      "base_ap": 130,
       "per_week": 2,
       "schedule": "Wed and Sat 9 pm (Crusade and Dominion alternate)",
-      "type": "pvp",
-      "win_bonus": {
-        "ap": 20,
-        "status": "live in Chielo",
-        "note": "union win counts; everyone on the check-in gets it"
-      }
+      "type": "pvp"
     },
     "gvg": {
       "label": "Guild Battlefield (GvG)",
-      "base_ap": 105,
+      "base_ap": 125,
       "per_week": 2,
       "schedule": "Tue and Fri 9 pm",
-      "type": "pvp",
-      "win_bonus": {
-        "ap": 20,
-        "status": "live in Chielo"
-      }
+      "type": "pvp"
     },
     "guild_dungeon": {
       "label": "Guild Dungeon run (Kodshee, Tiarak, Antimeness)",
@@ -32,29 +23,20 @@
       "per_week": 1,
       "schedule": "weekly; resets Monday 4:00",
       "type": "pve",
-      "auto_result": true,
-      "note": "settles itself when check-in closes: no WIN/LOSE button and no win bonus. Event Logs shows 12 runs out of 12 paying base only."
+      "note": "every event settles itself when check-in closes and pays as a win, so there is no WIN/LOSE button anywhere. Guild Dungeon is the one event with no bonus folded in: it pays 100, which is what Event Logs shows it has always paid."
     },
     "epic_dungeon": {
       "label": "Epic Dungeon boss (ED 90 or ED 110)",
-      "base_ap": 35,
+      "base_ap": 55,
       "per_week": 1,
-      "type": "pve",
-      "win_bonus": {
-        "ap": 20,
-        "status": "live in Chielo"
-      }
+      "type": "pve"
     },
     "world_boss": {
       "label": "World boss / World Dungeon (Hisharat, Chantarat)",
-      "base_ap": 30,
+      "base_ap": 50,
       "per_week": 2,
       "schedule": "Thu and Sun",
-      "type": "pve",
-      "win_bonus": {
-        "ap": 20,
-        "status": "live in Chielo"
-      }
+      "type": "pve"
     },
     "caves_1": {
       "label": "Cave 1 boss (Ice Cavern, server only)",

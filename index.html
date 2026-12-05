@@ -413,11 +413,6 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
     <h2>What a week earns</h2>
     <p class="sub">Set what you actually attend. Every rate below comes from the guild rules file, so a rate change here is a one-line edit there.</p>
 
-    <div class="toggles">
-      <label><input type="checkbox" id="opt-win"> <span>Show what a week looks like if you win them all</span></label>
-
-    </div>
-
     <div class="scroll">
       <table id="earn-table">
         <thead><tr>
@@ -594,9 +589,8 @@ function apEach(key, ev){
     const hit = tiers.find(t => n >= t.min_members && (t.max_members == null || n <= t.max_members));
     if(hit) return hit.ap;
   }
-  let ap = ev.base_ap;
-  if(ev.win_bonus && document.getElementById('opt-win')?.checked) ap += ev.win_bonus.ap;
-  return ap;
+  // Every event pays as a win now, so base_ap is the whole figure.
+  return ev.base_ap;
 }
 
 function weekTotal(counts){
@@ -631,7 +625,6 @@ function buildEarnTable(){
 
     const td2 = el('td');
     td2.appendChild(el('span','chip '+ev.type, ev.type.toUpperCase()));
-    if(ev.win_bonus) td2.append(' ', el('span','chip prop','+'+ev.win_bonus.ap+' win'));
     tr.appendChild(td2);
 
     const td3 = el('td','num');
@@ -753,7 +746,7 @@ function buildStatic(){
 
 // Self-check: the rules file must still produce the two headline figures the system was designed around.
 function checkDrift(){
-  const expect = [[baselineWeek(), 1078, 'full week'], [scheduledWeek(), 625, 'scheduled only']];
+  const expect = [[baselineWeek(), 1218, 'full week'], [scheduledWeek(), 765, 'scheduled only']];
   const off = expect.filter(([got, want]) => got !== want);
   if(!off.length) return;
   const w = el('div','warn');
@@ -1904,7 +1897,6 @@ function capWarning(n){
     refresh(); };
   document.getElementById('btn-full').onclick  = ()=>applyAll(true);
   document.getElementById('btn-clear').onclick = ()=>applyAll(false);
-  document.getElementById('opt-win').onchange    = refresh;
   document.getElementById('search').oninput = e => renderRoster(e.target.value);
 
   // Open showing a full week, so the page says what the system pays before anyone touches it.
