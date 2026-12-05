@@ -402,6 +402,10 @@
       "unit": "each"
     }
   ],
+  "_variant_colours": "What a listing must say about the exact variant, keyed by the in-game name. A selection chest lets the winner choose, so the restriction has to ride on the listing itself rather than on the item.",
+  "variant_colours": {
+    "Aura of Manifestation Selection Chest": "red or green only"
+  },
   "not_for_sale_guild_leader_only": [
     "Legend accessories",
     "Legend pants",
