@@ -507,5 +507,20 @@ check('no item points at a channel that was invented for it',
     .filter(c => ['higher-scrolls','aircraft-toolbox','essence-of-the-sky'].includes(c)),
   []);
 
+// A selection chest lets the winner choose after the sale, so a restriction
+// the rules put on the item cannot ride on the item. Keys are in-game names,
+// matched whole: 'of Wisdom' as a substring would colour Source of Wisdom too.
+check('the chest carries its restriction',
+  RULES.variant_colours['Aura of Manifestation Selection Chest'], 'red or green only');
+check('both scroll tiers carry the same colour per type',
+  ['Discipline','Prosperity','Wisdom','Escalation'].every(k =>
+    RULES.variant_colours['Superior Arcane Scroll of ' + k]
+    === RULES.variant_colours['Higher Arcane Scroll of ' + k]), true);
+check('no colour key is also a priced item name',
+  Object.keys(RULES.variant_colours).filter(k =>
+    RULES.items.some(i => i.name === k)), []);
+check('every colour key still matches a priced item',
+  Object.keys(RULES.variant_colours).filter(k => !matchItem(k)), []);
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);
