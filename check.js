@@ -498,8 +498,8 @@ check('the Weapon stone does not catch the Weapon Enhancement Scroll',
 check('and that scroll still prices as a scroll',
   RULES.items[matchItem('Brilliant Weapon Enhancement Scroll').index].name,
   'Brilliant Weapon Enhancement Scroll');
-check('the two priced items that had nowhere to post now have a channel',
-  RULES.items.filter(i => !i.channel).map(i => i.name), ['Higher Arcane Scroll']);
+check('every priced item now names a channel to claim it in',
+  RULES.items.filter(i => !i.channel).map(i => i.name), []);
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

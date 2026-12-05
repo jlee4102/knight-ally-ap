@@ -372,7 +372,7 @@
       "max_qty": 20
     },
     {
-      "channel": null,
+      "channel": "higher-scrolls",
       "name": "Higher Arcane Scroll",
       "method": "fixed",
       "price": 5,
