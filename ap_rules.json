@@ -402,7 +402,7 @@
       "unit": "each"
     }
   ],
-  "_variant_colours": "What a listing must say about the exact variant, keyed by the in-game name. A selection chest lets the winner choose, so the restriction has to ride on the listing itself rather than on the item.",
+  "_variant_colours": "What a listing must say about the exact variant, keyed by the in-game name. A selection chest lets the winner choose, so the restriction has to ride on the listing itself rather than on the item. Silent is the blue one and is on the never-list for that reason, not by accident - it is recorded here so nobody later sees a sellable-looking aura held back and puts it up for sale.",
   "variant_colours": {
     "Superior Arcane Scroll of Discipline": "red",
     "Superior Arcane Scroll of Prosperity": "purple",
@@ -412,6 +412,9 @@
     "Higher Arcane Scroll of Prosperity": "purple",
     "Higher Arcane Scroll of Wisdom": "blue",
     "Higher Arcane Scroll of Escalation": "gold",
+    "Aura of Intense Manifestation": "red",
+    "Aura of Circulating Manifestation": "green",
+    "Aura of Silent Manifestation": "blue",
     "Aura of Manifestation Selection Chest": "red or green only"
   },
   "not_for_sale_guild_leader_only": [

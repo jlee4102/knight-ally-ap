@@ -519,8 +519,19 @@ check('both scroll tiers carry the same colour per type',
 check('no colour key is also a priced item name',
   Object.keys(RULES.variant_colours).filter(k =>
     RULES.items.some(i => i.name === k)), []);
-check('every colour key still matches a priced item',
-  Object.keys(RULES.variant_colours).filter(k => !matchItem(k)), []);
+check('every colour key is either priced or never listed',
+  Object.keys(RULES.variant_colours).filter(k => !matchItem(k) && !notForSale(k)), []);
+// The blue one is the whole reason the colours are written down: it looks like
+// a sellable aura, and it is held back because of its colour, not its name.
+check('the blue aura is the one held back',
+  notForSale('Aura of Silent Manifestation')
+  && RULES.variant_colours['Aura of Silent Manifestation'] === 'blue', true);
+check('and the red and green ones are not',
+  ['Aura of Intense Manifestation', 'Aura of Circulating Manifestation']
+    .filter(n => notForSale(n)), []);
+check('a sellable aura still prices as an aura stone',
+  RULES.items[matchItem('Aura of Circulating Manifestation').index].name,
+  'Aura stone (red or green only)');
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);
