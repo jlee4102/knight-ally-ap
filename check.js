@@ -488,5 +488,18 @@ check('the never-list beats the matcher in the screenshot pipeline',
 check('the rules that never sold anything are gone',
   RULES.items.filter(i => ['Gear material', 'Epic T3 gear'].includes(i.name)), []);
 
+// All three Refinement Stones are the leader's. The Weapon one was the odd
+// one out, and it must not swallow the priced Brilliant Weapon Enhancement Scroll.
+check('all three Refinement Stones are held back',
+  ['Brilliant Weapon Refinement Stone','Brilliant Armor Refinement Stone',
+   'Brilliant Accessory Refinement Stone'].every(n => notForSale(n)), true);
+check('the Weapon stone does not catch the Weapon Enhancement Scroll',
+  !!notForSale('Brilliant Weapon Enhancement Scroll'), false);
+check('and that scroll still prices as a scroll',
+  RULES.items[matchItem('Brilliant Weapon Enhancement Scroll').index].name,
+  'Brilliant Weapon Enhancement Scroll');
+check('the two priced items that had nowhere to post now have a channel',
+  RULES.items.filter(i => !i.channel).map(i => i.name), ['Higher Arcane Scroll']);
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

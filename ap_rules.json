@@ -387,7 +387,7 @@
       "unit": "per scroll"
     },
     {
-      "channel": null,
+      "channel": "aircraft-toolbox",
       "name": "Master's Aircraft Toolbox",
       "method": "auction",
       "min_bid": 35,
@@ -395,7 +395,7 @@
       "unit": "each"
     },
     {
-      "channel": null,
+      "channel": "essence-of-the-sky",
       "name": "Essence of the Sky",
       "method": "fixed",
       "price": 25,
@@ -421,6 +421,7 @@
     "Forgotten Transcendent's Remnant",
     "Brilliant Armor Refinement Stone",
     "Brilliant Accessory Refinement Stone",
+    "Brilliant Weapon Refinement Stone",
     "Golden Necklace Insignia Fragment",
     "Golden Ring Insignia Fragment",
     "Magical Rune Slate",
