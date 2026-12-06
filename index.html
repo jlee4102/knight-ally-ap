@@ -235,6 +235,11 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
   .unknown .rowhint{margin:0 0 6px}
   .unknown-list{margin:0; padding-left:18px; columns:2; column-gap:24px}
   .unknown-list li{font-size:12.5px; color:var(--text); line-height:1.5; break-inside:avoid}
+  .unknown-list li.done .unknown-text{color:var(--faint); text-decoration:line-through}
+  .unknown-text{margin-right:6px}
+  .unknown-pick{font:inherit; font-size:11.5px; max-width:100%;
+    background:var(--card); color:var(--text);
+    border:1px solid var(--line); border-radius:4px; padding:1px 3px}
   @media (max-width:620px){ .unknown-list{columns:1} }
 
   .picks{display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1px; background:var(--line)}
@@ -486,7 +491,7 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
 
     <div class="builder">
       <div class="drop" id="drop">
-        <p>Drop a screenshot of the storage tab here. It reads the item names and adds one line per row. The stack sizes are painted on the icons and can't be read reliably, so set those yourself — and check what it ticked before you copy.</p>
+        <p>Drop a screenshot of the storage tab here. It reads the item names and adds one line per row. Anything it could not place is listed underneath with a dropdown, so a misread costs one click. The stack sizes are painted on the icons and can't be read reliably, so set those yourself — and check what it ticked before you copy.</p>
         <input type="file" id="shot" accept="image/*" hidden>
         <button type="button" class="btn" id="shot-btn">Read a screenshot</button>
         <span class="ocr-note" id="ocr-note" hidden></span>
@@ -1016,6 +1021,19 @@ function matchItem(line){
   return (bestScore >= 0.6 && bestScore - runnerUp >= 0.2) ? {index: best} : null;
 }
 
+// Every priced item, likeliest first for this line. The officer still
+// sees all of them: the ordering is a suggestion, not a decision.
+function rankItems(line){
+  const words = new Set(norm(line).split(' ').filter(w => w.length > 2));
+  return RULES.items
+    .map((it, i) => {
+      const key = norm(it.name).split(' ').filter(w => w.length > 2 && !STOP.has(w));
+      return {i, score: key.length ? key.filter(w => words.has(w)).length / key.length : 0};
+    })
+    .sort((a, b) => b.score - a.score
+      || RULES.items[a.i].name.localeCompare(RULES.items[b.i].name));
+}
+
 function readQty(line){
   const m = line.match(/[x\u00d7]\s*(\d{1,3})\b/i) || line.match(/\b(\d{1,3})\s*[x\u00d7]/i);
   return m ? Number(m[1]) : 1;
@@ -1149,10 +1167,38 @@ function reportUnknown(unknown, held){
   }
   if(!unknown.length) return;
   box.appendChild(el('p', 'rowhint',
-    'No price in the rules for these, so they were left out. Add them to ap_rules.json, '
-    + 'or tick them by hand if one is an item you already price under another name:'));
+    'The reader could not price these. If one is an item you already sell under '
+    + 'another name, pick it here and it joins the list. Otherwise add it to '
+    + 'ap_rules.json:'));
   const ul = el('ul', 'unknown-list');
-  for(const n of unknown) ul.appendChild(el('li', null, n));
+  for(const n of unknown){
+    const li = el('li', null, null);
+    li.appendChild(el('span', 'unknown-text', n));
+
+    // A miss used to cost a hunt through the tick list for whatever the
+    // reader mangled. The guess is already here, so offer it.
+    const pick = el('select', 'unknown-pick');
+    const none = el('option', null, 'not priced');
+
+    // An option with no value attribute reports its own text as its value,
+    // so the placeholder read as a selection and added item NaN.
+    none.value = '';
+    pick.appendChild(none);
+    for(const r of rankItems(n)){
+      const opt = el('option', null, RULES.items[r.i].name);
+      opt.value = String(r.i);
+      pick.appendChild(opt);
+    }
+    pick.onchange = () => {
+      if(!pick.value) return;
+      addLot(Number(pick.value), 1);
+      refreshPost();
+      li.classList.add('done');
+      pick.disabled = true;
+    };
+    li.appendChild(pick);
+    ul.appendChild(li);
+  }
   box.appendChild(ul);
 }
 

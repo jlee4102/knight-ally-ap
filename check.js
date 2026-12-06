@@ -20,6 +20,20 @@ const check = (name, got, want) => {
   console.log((ok ? '  ok   ' : '  FAIL ') + name + (ok ? '' : `  got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`));
 };
 
+// A line the matcher will not commit to used to leave the officer hunting
+// the tick list for whatever the reader had mangled. Every priced item is
+// offered for it instead, likeliest first.
+const guess = line => rankItems(line).slice(0, 2).map(r => RULES.items[r.i].name);
+console.log('misread rows');
+check('the likeliest item leads the list',
+  guess('Accessory Enhancement Scrol')[0], 'Brilliant Accessory Enhancement Scroll');
+check('a word in brackets is what separates the insignias',
+  guess('Golden Insignia Fragment cape')[0], 'Golden Insignia fragments (cape)');
+check('a line matching nothing still offers every item',
+  rankItems('qqqq zzzz').length, RULES.items.length);
+check('and the matcher itself still refuses to guess there',
+  matchItem('Accessory Enhancement Scrol'), null);
+
 console.log('AP totals');
 // These match what Chielo actually credits, read off its own Event Logs.
 const full = Object.values(RULES.events).reduce((s, e) => s + e.base_ap * e.per_week, 0);
