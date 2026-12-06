@@ -510,7 +510,14 @@ check('no item points at a channel that was invented for it',
 // the rules put on the item cannot ride on the item. Keys are in-game names,
 // matched whole: 'of Wisdom' as a substring would colour Source of Wisdom too.
 check('the chest carries its restriction',
-  RULES.variant_colours['Aura of Manifestation Selection Chest'], 'red or green only');
+  RULES.variant_colours['Aura of Manifestation Selection Chest'],
+  'pick red or green, not blue');
+// The stones carry a colour in their own name; the chest carries an
+// instruction. Listing both the same way read as if the chest were a colour.
+check('a stone states one colour and the chest states none',
+  Object.entries(RULES.variant_colours)
+    .filter(([k, v]) => v.includes(' ')).map(([k]) => k),
+  ['Aura of Manifestation Selection Chest']);
 check('both scroll tiers carry the same colour per type',
   ['Discipline','Prosperity','Wisdom','Escalation'].every(k =>
     RULES.variant_colours['Superior Arcane Scroll of ' + k]
