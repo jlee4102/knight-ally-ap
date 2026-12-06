@@ -32,22 +32,22 @@
       "base_ap": 55,
       "per_week": 2,
       "type": "pve",
-      "schedule": "Wed and Sat, time to confirm; shares the slot with Crusade",
+      "schedule": "Wed and Sat, boss spawns 21:00 server time (UTC-4); shares the slot with Crusade",
       "note": "This line is the Wednesday and Saturday slot, not one dungeon. The slot runs twice a week and is filled by whichever of Crusade, Epic Dungeon or Tartis Prison is on, so all three are counted here until Tartis Prison has history under its own name. Measured on its own the Epic Dungeon line read 1.2 to 1.5 runs a week, which undercounted the slot because some of its runs were logged as Guild vs Guild. A week the slot goes to Crusade pays 130 rather than 55, so this is a floor."
     },
     "tartis_prison": {
       "label": "Tartis Prison (epic dungeon)",
-      "base_ap": 55,
+      "base_ap": 150,
       "per_week": 0,
-      "schedule": "unknown; added to the game 24 November 2026",
+      "schedule": "Tuesday 21:30-23:30 server time (UTC-4); weekly reset Monday 04:00",
       "type": "pve",
-      "note": "Pays what an Epic Dungeon pays, and is written to the same column on AP Records, because that is how it has been run since it opened. It is 0 a week here only because its runs were logged as Guild vs Guild or Epic Dungeon until it got a check-in of its own, so counting it now would count those runs twice. Measure it once it has a few weeks of rows under its own name."
+      "note": "Entry needs an Imperium-Legend guild battlefield group and ours is Veteran, so nobody can get in yet. Priced at 150 - the highest single payout - for when that changes. The check-in button is switched off in Discord meanwhile."
     },
     "world_boss": {
       "label": "World boss / World Dungeon (Hisharat, Chantarat)",
       "base_ap": 50,
       "per_week": 2,
-      "schedule": "Thu and Sun",
+      "schedule": "Thu and Sun, dungeon open 21:00-23:00 server time (UTC-4); the boss is an hour after the doors, at 22:00",
       "type": "pve"
     },
     "caves_1": {
@@ -478,5 +478,6 @@
     "one_week_rule": "no price or minimum bid may exceed one week of full activity, which is the sum of base_ap x per_week over every event above - do not restate the number here, it goes stale",
     "storage_slots": 100,
     "storage_expiry_days": 30
-  }
+  },
+  "updated": "2026-12-06"
 }
