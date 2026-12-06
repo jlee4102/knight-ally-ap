@@ -6,14 +6,14 @@
     "crusade_dominion": {
       "label": "Crusade / Dominion (union war)",
       "base_ap": 130,
-      "per_week": 2,
+      "per_week": 1,
       "schedule": "Wed and Sat 9 pm (Crusade and Dominion alternate)",
       "type": "pvp"
     },
     "gvg": {
       "label": "Guild Battlefield (GvG)",
       "base_ap": 125,
-      "per_week": 2,
+      "per_week": 1,
       "schedule": "Tue and Fri 9 pm",
       "type": "pvp"
     },
@@ -45,8 +45,7 @@
         "Hotura"
       ],
       "base_ap": 3,
-      "per_week": 10,
-      "_per_week_note": "the split of the 28 cave runs a week across the three levels is a guess; correct it here",
+      "per_week": 5,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -72,8 +71,7 @@
         "Frenzied Tigdal"
       ],
       "base_ap": 7,
-      "per_week": 9,
-      "_per_week_note": "the split of the 28 cave runs a week across the three levels is a guess; correct it here",
+      "per_week": 8,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -99,8 +97,7 @@
         "Corrupted Gatphillian"
       ],
       "base_ap": 12,
-      "per_week": 9,
-      "_per_week_note": "the split of the 28 cave runs a week across the three levels is a guess; correct it here",
+      "per_week": 6,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -123,7 +120,7 @@
     "region_boss": {
       "label": "Region boss (union rotates which bosses each guild gets)",
       "base_ap": 12,
-      "per_week": 14,
+      "per_week": 10,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -146,7 +143,7 @@
     "battlefield_elite": {
       "label": "Battlefield elite (our assigned spawn)",
       "base_ap": 12,
-      "per_week": 7,
+      "per_week": 9,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -453,5 +450,6 @@
     "one_week_rule": "no price or minimum bid may exceed one week of full activity, which is the sum of base_ap x per_week over every event above - do not restate the number here, it goes stale",
     "storage_slots": 100,
     "storage_expiry_days": 30
-  }
+  },
+  "_events": "per_week is measured, not aspirational: it is the runs a week in the Event Logs tab over the four weeks to 5 December 2026. The guild ran roughly half as much as it did in October, region bosses most of all, so a figure set from the old rate made a week look worth more than it is and every price look cheaper than it is. Re-measure it when activity shifts again."
 }
