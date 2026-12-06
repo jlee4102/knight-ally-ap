@@ -6,30 +6,42 @@
     "crusade_dominion": {
       "label": "Crusade / Dominion (union war)",
       "base_ap": 130,
-      "per_week": 1,
-      "schedule": "Wed and Sat 9 pm (Crusade and Dominion alternate)",
-      "type": "pvp"
+      "per_week": 0,
+      "schedule": "Wed and Sat, conquest 21:00-22:30 server time; seasonal, so it only runs while a season is open",
+      "type": "pvp",
+      "note": "0 runs a week is measured, not a guess: Event Logs records one real run in the nine weeks to 5 December 2026 (11 November, 7 players), the rest being one and two player tests from early October. Crusade is seasonal and union-wide - it needs a union of at least 20 with an average guild level of 6, and it runs in roughly four-week seasons with gaps between them - so a quiet stretch is as likely to mean no season is open as it is to mean nobody turned up. A week it does run pays 130 rather than 125, so the figures below move by 5 AP, not by 130."
     },
     "gvg": {
       "label": "Guild Battlefield (GvG)",
       "base_ap": 125,
-      "per_week": 1,
-      "schedule": "Tue and Fri 9 pm",
-      "type": "pvp"
+      "per_week": 2,
+      "schedule": "Tue and Fri; apply by 18:00, prep 18:00-21:00, four rounds from 21:00 and the guild is drawn into one of them",
+      "type": "pvp",
+      "note": "Capped at 2 a week by the game: Guild Battlefield runs Tuesday and Friday and each guild is drawn into one round. The Event Logs rate measured 2.5, which is impossible - the extra runs were Tartis Prison logged under this name before it had a check-in of its own."
     },
     "guild_dungeon": {
       "label": "Guild Dungeon run (Kodshee, Tiarak, Antimeness)",
       "base_ap": 100,
-      "per_week": 1,
-      "schedule": "weekly; resets Monday 4:00",
+      "per_week": 2,
+      "schedule": "Saturday 5 pm EST, as the guild runs it; the in-game weekly reset is Monday 4:00",
       "type": "pve",
-      "note": "every event settles itself when check-in closes and pays as a win, so there is no WIN/LOSE button anywhere. Guild Dungeon is the one event with no bonus folded in: it pays 100, which is what Event Logs shows it has always paid."
+      "note": "every event settles itself when check-in closes and pays as a win, so there is no WIN/LOSE button anywhere. Guild Dungeon is the one event with no bonus folded in: it pays 100, which is what Event Logs shows it has always paid. Two runs a week is one Saturday session: the Guild Dungeon is three separate dungeons - Kodshee at guild level 3, Tiarak at 6, Antimenes at 10 - so a single session logs a check-in per dungeon cleared."
     },
     "epic_dungeon": {
       "label": "Epic Dungeon boss (ED 90 or ED 110)",
       "base_ap": 55,
-      "per_week": 1,
-      "type": "pve"
+      "per_week": 2,
+      "type": "pve",
+      "schedule": "Wed and Sat, time to confirm; shares the slot with Crusade",
+      "note": "This line is the Wednesday and Saturday slot, not one dungeon. The slot runs twice a week and is filled by whichever of Crusade, Epic Dungeon or Tartis Prison is on, so all three are counted here until Tartis Prison has history under its own name. Measured on its own the Epic Dungeon line read 1.2 to 1.5 runs a week, which undercounted the slot because some of its runs were logged as Guild vs Guild. A week the slot goes to Crusade pays 130 rather than 55, so this is a floor."
+    },
+    "tartis_prison": {
+      "label": "Tartis Prison (epic dungeon)",
+      "base_ap": 55,
+      "per_week": 0,
+      "schedule": "unknown; added to the game 24 November 2026",
+      "type": "pve",
+      "note": "Pays what an Epic Dungeon pays, and is written to the same column on AP Records, because that is how it has been run since it opened. It is 0 a week here only because its runs were logged as Guild vs Guild or Epic Dungeon until it got a check-in of its own, so counting it now would count those runs twice. Measure it once it has a few weeks of rows under its own name."
     },
     "world_boss": {
       "label": "World boss / World Dungeon (Hisharat, Chantarat)",
@@ -41,7 +53,6 @@
     "caves_1": {
       "label": "Cave 1 boss (Ice Cavern, server only)",
       "bosses": [
-        "Dardaloca",
         "Hotura"
       ],
       "base_ap": 3,
@@ -68,10 +79,11 @@
     "caves_2": {
       "label": "Cave 2 boss (Ice Cavern, server only)",
       "bosses": [
-        "Frenzied Tigdal"
+        "Frenzied Tigdal",
+        "Corrupted Gatphillian"
       ],
       "base_ap": 7,
-      "per_week": 8,
+      "per_week": 6,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -94,10 +106,10 @@
     "caves_3": {
       "label": "Cave 3 boss (Ice Cavern, server only)",
       "bosses": [
-        "Corrupted Gatphillian"
+        "Dardaloca of Fear"
       ],
       "base_ap": 12,
-      "per_week": 6,
+      "per_week": 7,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -115,12 +127,13 @@
           "max_members": null,
           "ap": 12
         }
-      ]
+      ],
+      "note": "Boss to cave mapping taken from the in-game Boss Status screen on 6 December 2026: Hotura is Ice Cavern Cave 1 Center, Frenzied Tigdal is Cave 2 Southern and Corrupted Gatphillian Cave 2 Northern, Dardaloca of Fear is Cave 3 Southwestern. This file previously had Dardaloca under Cave 1 and Gatphillian under Cave 3."
     },
     "region_boss": {
       "label": "Region boss (union rotates which bosses each guild gets)",
       "base_ap": 12,
-      "per_week": 10,
+      "per_week": 4,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -138,12 +151,20 @@
           "max_members": null,
           "ap": 12
         }
+      ],
+      "bosses": [
+        "Kafka (Region 2 East)",
+        "Damiross (Region 2 West)",
+        "Awakened Panderre (Region 3 North)",
+        "Melville (Region 3 South)",
+        "Stormid of Onrush (Region 1 South)",
+        "Hakir (Region 1 North)"
       ]
     },
     "battlefield_elite": {
       "label": "Battlefield elite (our assigned spawn)",
       "base_ap": 12,
-      "per_week": 9,
+      "per_week": 3,
       "type": "pve",
       "low_turnout_bonus": [
         {
@@ -161,9 +182,16 @@
           "max_members": null,
           "ap": 12
         }
-      ]
+      ],
+      "bosses": [
+        "Ruined Knight (Battlefield of Response)",
+        "Tandallon (Lava Lakefront)",
+        "Balthazard (Blazing Valley)"
+      ],
+      "note": "Three battlefield bosses, read off the in-game Boss Status screen on 6 December 2026. Which of them is BF 2, BF 3 or BF 4 on the check-in panel is not recorded here, because the officer picks the tier when starting the check-in."
     }
   },
+  "_events": "per_week is measured, not aspirational: it is the runs a week in the Event Logs tab over the four weeks to 5 December 2026. The guild ran roughly half as much as it did in October, region bosses most of all, so a figure set from the old rate made a week look worth more than it is and every price look cheaper than it is. Re-measure it when activity shifts again.",
   "items": [
     {
       "channel": "legend-glider-lvl-apply",
@@ -450,6 +478,5 @@
     "one_week_rule": "no price or minimum bid may exceed one week of full activity, which is the sum of base_ap x per_week over every event above - do not restate the number here, it goes stale",
     "storage_slots": 100,
     "storage_expiry_days": 30
-  },
-  "_events": "per_week is measured, not aspirational: it is the runs a week in the Event Logs tab over the four weeks to 5 December 2026. The guild ran roughly half as much as it did in October, region bosses most of all, so a figure set from the old rate made a week look worth more than it is and every price look cheaper than it is. Re-measure it when activity shifts again."
+  }
 }

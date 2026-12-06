@@ -39,7 +39,11 @@ console.log('AP totals');
 const full = Object.values(RULES.events).reduce((s, e) => s + e.base_ap * e.per_week, 0);
 const sched = ['crusade_dominion', 'gvg', 'guild_dungeon', 'epic_dungeon', 'world_boss']
   .reduce((s, k) => s + RULES.events[k].base_ap * RULES.events[k].per_week, 0);
-check('a full week of activity at the floor rates is 881 AP', full, 881);
+check('a full week of activity at the floor rates is 885 AP', full, 885);
+// Guild Battlefield runs Tuesday and Friday and draws each guild into one
+// round, so more than two a week is a logging mistake, not a busy week.
+check('guild vs guild cannot be run more than twice a week',
+  RULES.events.gvg.per_week <= 2, true);
 // Chielo pays caves, region and battlefield on a turnout ladder: fewer people
 // present, more AP each. Every level must have all three bands, in descending
 // order, ending at the base rate.
@@ -84,7 +88,7 @@ check('loot that never stacks can never leave a remainder',
 check('every cap is a whole number of at least one',
   RULES.items.filter(i => 'max_qty' in i && !(Number.isInteger(i.max_qty) && i.max_qty >= 1))
     .map(i => i.name), []);
-check('scheduled events alone are 510 AP', sched, 510);
+check('scheduled events alone are 660 AP', sched, 660);
 // Every event settles itself when check-in closes and pays as a win, so the
 // bonus is folded into base_ap and nothing is conditional on an outcome.
 check('no event still carries a conditional win bonus',
