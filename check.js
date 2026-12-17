@@ -121,7 +121,6 @@ check('and the plain stone still matches itself',
 check('they are two priced items, not one',
   RULES.items.filter(i => i.name.toLowerCase().includes('blessing')).length, 2);
 check('lowercased and punctuated', hit('forgotten remnant, x 40'), 'Forgotten Remnant');
-check('partial word dropped', hit('Brilliant Pitchblack  x1'), 'Brilliant Pitchblack chest');
 check('unrelated UI text is ignored', hit('Guild Storage  12/100'), null);
 check('empty line is ignored', hit(''), null);
 check('a near-miss between two similar items is refused rather than guessed',
@@ -143,13 +142,13 @@ check('each enhancement scroll reaches its own entry, not the chest',
   ['Brilliant Accessory Enhancement Scroll', 'Brilliant Armor Enhancement Scroll',
    'Brilliant Weapon Enhancement Scroll', 'Pitch-black Accessory Enhancement Scroll',
    'Pitch-black Armor Enhancement Scroll'].filter(n => hit(n) !== n), []);
-check('the Selection Chests still reach the chest',
-  ['Brilliant Enhancement Scroll Selection Chest II (Bound)',
-   'Pitch-black Enhancement Scroll Selection Chest II (Bound)']
-    .filter(n => hit(n) !== 'Brilliant Pitchblack chest'), []);
+check('each Selection Chest reaches its own entry, not the other one',
+  [['Brilliant Enhancement Scroll Selection Chest II (Bound)', 'Brilliant Enhancement Scroll Selection Chest'],
+   ['Pitch-black Enhancement Scroll Selection Chest II (Bound)', 'Pitch-black Enhancement Scroll Selection Chest']]
+    .filter(([n, want]) => hit(n) !== want).map(([n]) => n), []);
 check('a scroll and the chest that gives it cost the same',
   RULES.items.find(i => i.name === 'Brilliant Armor Enhancement Scroll').price,
-  RULES.items.find(i => i.name === 'Brilliant Pitchblack chest').price);
+  RULES.items.find(i => i.name === 'Brilliant Enhancement Scroll Selection Chest').price);
 // Real storage rows. The rarity column is the trap: this line contains every word
 // of "Superior Arcane Scroll", but the name that is actually written is Higher.
 check('the rarity column does not steal the match',
@@ -195,8 +194,8 @@ check('the in-game names on the sheet all reach their item', (() => {
     'Crystal of Liberation (Bound)': 'Crystal of Liberation (Potential)',
     'Aura of Manifestation Selection Chest (Bound)': 'Aura stone (red or green only)',
     'Aura of Intense Manifestation (Bound)': 'Aura stone (red or green only)',
-    'Pitch-black Enhancement Scroll Selection Chest II (Bound)': 'Brilliant Pitchblack chest',
-    'Brilliant Enhancement Scroll Selection Chest II (Bound)': 'Brilliant Pitchblack chest',
+    'Pitch-black Enhancement Scroll Selection Chest II (Bound)': 'Pitch-black Enhancement Scroll Selection Chest',
+    'Brilliant Enhancement Scroll Selection Chest II (Bound)': 'Brilliant Enhancement Scroll Selection Chest',
   };
   return Object.entries(want).filter(([line, item]) => hit(line) !== item).map(([line]) => line);
 })(), []);
@@ -556,6 +555,22 @@ check('and the red and green ones are not',
 check('a sellable aura still prices as an aura stone',
   RULES.items[matchItem('Aura of Circulating Manifestation').index].name,
   'Aura stone (red or green only)');
+
+// The two chests were one priced entry, so a mangled line could be matched
+// on the wording they share. They are separate entries now - they give
+// different scrolls and the post has to say which - so a line that has lost
+// the word telling them apart must go to a dropdown rather than guess.
+check('a chest that lost the word telling them apart is refused, not guessed',
+  hit('RD itch-black Enhancement Scroll Selection Chest II (Bound)'), null);
+check('a clean Brilliant line still matches on its own',
+  hit('Brilliant Enhancement Scroll Selection Chest II (Bound)'), 'Brilliant Enhancement Scroll Selection Chest');
+check('and a clean Pitch-black line reaches the other entry',
+  hit('Pitch-black Enhancement Scroll Selection Chest II (Bound)'), 'Pitch-black Enhancement Scroll Selection Chest');
+check('without swallowing the other selection chests',
+  [hit('[L] Arcane Scroll Selection Chest (Bound)'),
+   hit('Aura of Manifestation Selection Chest (Bound)')],
+  ['Legendary scroll (Arcane Scroll Selection Chest)',
+   'Aura stone (red or green only)']);
 
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

@@ -1,0 +1,51 @@
+# Relist, 13 December. One line per stack, straight off the three
+# storage screenshots, top to bottom. The Pitch-black Weapon scroll
+# that ends one shot and starts the next is one stack, not two.
+1	Brilliant Accessory Enhancement Scroll
+1	Brilliant Accessory Enhancement Scroll
+1	Aura of Silent Manifestation
+5	Golden Cuirass Insignia Fragment
+5	Golden Gloves Insignia Fragment
+4	Golden Cape Insignia Fragment
+1	[E] Gear Crafting Material Selection Chest
+4	Brilliant Enhancement Scroll Selection Chest II
+4	Pitch-black Enhancement Scroll Selection Chest II
+2	Golden Necklace Insignia Fragment
+1	Bellatrix's Blessing
+750	Morion
+1	[L] Arcane Scroll Selection Chest
+4	Golden Gloves Insignia Fragment
+4	Golden Cuirass Insignia Fragment
+2	Golden Necklace Insignia Fragment
+1	Superior Arcane Scroll of Escalation
+5	Golden Cuirass Insignia Fragment
+4	Golden Gloves Insignia Fragment
+1	Alioth's Endurance
+1	Aura of Silent Manifestation
+1	Aura of Silent Manifestation
+1	Skill Book - Frenzy: Rupture I
+1	Skill Book - Silence I
+1	Pitch-black Accessory Enhancement Scroll
+1	Brilliant Accessory Enhancement Scroll
+1	Brilliant Armor Enhancement Scroll
+2	Superior Arcane Scroll of Discipline
+6	Golden Cuirass Insignia Fragment
+2	Superior Arcane Scroll of Escalation
+6	Golden Cape Insignia Fragment
+6	Golden Gloves Insignia Fragment
+2	Superior Arcane Scroll of Wisdom
+2	Superior Arcane Scroll of Prosperity
+3	Golden Necklace Insignia Fragment
+1	Pitch-black Armor Enhancement Scroll
+1	Pitch-black Armor Enhancement Scroll
+1	Pitch-black Weapon Enhancement Scroll
+1	Brilliant Armor Refinement Stone
+1	Brilliant Blessing Stone
+1	Brilliant Blessing Stone
+1	Aura of Manifestation Selection Chest
+1	Brilliant Blessing Stone
+1	Brilliant Blessing Stone
+1	Brilliant Accessory Refinement Stone
+1	Brilliant Blessing Stone
+1	Time Recharger - Masarta Special Dungeon
+1	Brilliant Blessing Stone

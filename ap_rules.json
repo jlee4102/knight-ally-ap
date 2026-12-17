@@ -298,10 +298,20 @@
     },
     {
       "channel": "brilliant-pitchblack-apply",
-      "name": "Brilliant Pitchblack chest",
+      "name": "Brilliant Enhancement Scroll Selection Chest",
       "aliases": [
-        "Pitch-black Enhancement Scroll Selection Chest",
         "Brilliant Enhancement Scroll Selection Chest"
+      ],
+      "method": "auction",
+      "min_bid": 75,
+      "bid_step": 25,
+      "unit": "per chest"
+    },
+    {
+      "channel": "brilliant-pitchblack-apply",
+      "name": "Pitch-black Enhancement Scroll Selection Chest",
+      "aliases": [
+        "Pitch-black Enhancement Scroll Selection Chest"
       ],
       "method": "auction",
       "min_bid": 75,
