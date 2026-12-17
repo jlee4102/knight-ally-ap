@@ -572,5 +572,36 @@ check('without swallowing the other selection chests',
   ['Legendary scroll (Arcane Scroll Selection Chest)',
    'Aura stone (red or green only)']);
 
+console.log('\nQuantities nobody set');
+// The stack count is painted on the icon, so a screenshot row arrives at one
+// whether the pile was one or forty. Posting that unchecked bills a member for
+// a fraction of what they won, and it looks exactly like a correct post.
+(() => {
+  let LOTS = [], LEFTOVER = new Map();
+  eval(grab('function addLot(', String.fromCharCode(10) + 'function buildPicks'));
+  const i = RULES.items.findIndex(x => x.name === 'Brilliant Accessory Enhancement Scroll');
+  const capped = RULES.items.findIndex(x => x.max_qty > 1);
+
+  addLot(i, 1, true);
+  check('a stack read off a screenshot starts unconfirmed', unconfirmed(), 1);
+  LOTS[0].unset = false;
+  check('and counts as confirmed once the box is touched', unconfirmed(), 0);
+
+  LOTS = []; LEFTOVER = new Map();
+  addLot(i, 1);
+  check('a stack ticked by hand is confirmed already', unconfirmed(), 0);
+
+  LOTS = []; LEFTOVER = new Map();
+  addLot(capped, RULES.items[capped].max_qty * 3, true);
+  check('every lot a split pile becomes needs its own look', unconfirmed(), 3);
+})();
+// The button has to refuse, not warn: a warning beside a copy button is a
+// warning nobody reads.
+const wiring = grab('const needsCounts', 'document.getElementById(\'copy-head\')');
+check('the post button is guarded', /copy-post.*$/m.test(wiring) && /guarded\('post-text'/.test(wiring), true);
+check('the sheet rows button is guarded too', /guarded\('rows-text'/.test(wiring), true);
+check('and the guard stops the copy rather than reporting it after',
+  /needsCounts\(noteId\) \? null : copy/.test(wiring), true);
+
 console.log(failed ? `\n${failed} check(s) failed` : '\nall checks passed');
 process.exit(failed ? 1 : 0);

@@ -259,6 +259,8 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
   .lot .nm small{display:block; color:var(--faint); font-family:var(--mono); font-size:10.5px}
   .lot input[type=number]{width:62px; background:var(--ground); border:1px solid var(--line); color:var(--text);
     font-family:var(--mono); font-size:14px; text-align:center; padding:6px 0}
+  .lot input.needqty{border-color:var(--gold); color:var(--gold);
+    box-shadow:0 0 0 1px var(--gold) inset}
   .lot .x{background:none; border:1px solid var(--line); color:var(--faint); font-family:var(--mono);
     font-size:15px; line-height:1; width:30px; height:30px; cursor:pointer; flex:none}
   .lot .x:hover{color:var(--crimson); border-color:var(--crimson)}
@@ -776,20 +778,25 @@ function itemCost(it){ return it.price ?? it.min_bid ?? it.min_per_unit; }
 // its cap is 1 and two of them are two listings. Orbs and crystals arrive in
 // hundreds, so capping them splits one pile into lots several members can each
 // afford, instead of one listing only the richest can touch.
-function addLot(i, qty){
+// unset marks a count nobody has looked at yet. The stack size is painted on
+// the icon and the reader cannot see it, so a screenshot row arrives at one and
+// the post stays locked until an officer confirms the real number.
+function addLot(i, qty, unset){
   const cap = RULES.items[i].max_qty || 0;
   const n = Math.max(1, Math.round(qty) || 1);
   if(cap){
     // Whole lots only. A part lot is not worth running a claim for, so the odd
     // ones left over go to the guild leader like anything else unclaimed.
     const full = Math.floor(n / cap);
-    for(let k = 0; k < full; k++) LOTS.push({i, qty: cap});
+    for(let k = 0; k < full; k++) LOTS.push({i, qty: cap, unset});
     const left = n - full * cap;
     if(left) LEFTOVER.set(i, (LEFTOVER.get(i) || 0) + left);
     return;
   }
-  LOTS.push({i, qty: n});
+  LOTS.push({i, qty: n, unset});
 }
+
+function unconfirmed(){ return LOTS.filter(l => l.unset).length; }
 
 function buildPicks(){
   const box = document.getElementById('picks');
@@ -845,9 +852,11 @@ function renderLots(){
     qty.type = 'number'; qty.min = '1'; qty.value = lot.qty;
     if(it.max_qty) qty.max = it.max_qty;
     qty.setAttribute('aria-label', 'How many ' + it.name + ' in this stack');
+    if(lot.unset) qty.classList.add('needqty');
     qty.addEventListener('input', () => {
       const cap = it.max_qty || Infinity;
       lot.qty = Math.min(cap, Math.max(1, Number(qty.value) || 1));
+      lot.unset = false;
       refreshPost();
     });
     const del = el('button','x','\u00d7');
@@ -1127,7 +1136,7 @@ async function readScreenshot(file){
     // because a confidently wrong quantity costs somebody real AP.
     const kinds = new Set();
     for(const r of matched){
-      addLot(r.m.index, readQty(r.text));
+      addLot(r.m.index, readQty(r.text), true);
       kinds.add(r.m.index);
     }
     refreshPost();
@@ -1298,10 +1307,27 @@ function wireBuilder(){
     document.getElementById('hand-note').textContent = 'Ticks cleared.';
   };
 
+  // A quantity nobody set is the one mistake this page can make that costs a
+  // member real AP, and it looks exactly like a correct post. Refuse rather
+  // than warn: a warning beside a copy button is a warning nobody reads.
+  const needsCounts = noteId => {
+    const n = unconfirmed();
+    if(!n) return false;
+    document.getElementById(noteId).textContent = 'Set the quantity on '
+      + (n === 1 ? 'the highlighted stack' : 'all ' + n + ' highlighted stacks')
+      + ' first \u2014 the reader cannot see the number on the icon.';
+    document.querySelector('#lots .needqty')
+      .scrollIntoView({block: 'center', behavior: 'smooth'});
+    return true;
+  };
+  const guarded = (id, noteId, done) => {
+    const copy = copier(id, noteId, null, done);
+    return e => needsCounts(noteId) ? null : copy(e);
+  };
   document.getElementById('copy-post').onclick =
-    copier('post-text', 'copy-note', null, 'Copied. Paste it into Discord.');
+    guarded('post-text', 'copy-note', 'Copied. Paste it into Discord.');
   document.getElementById('copy-rows').onclick =
-    copier('rows-text', 'rows-note', null, 'Copied. Paste under the posted column.');
+    guarded('rows-text', 'rows-note', 'Copied. Paste under the posted column.');
   document.getElementById('copy-head').onclick =
     copier('rows-text', 'rows-note', () => LISTING_HEAD.join('\t'), 'Header copied. Paste into row 1.');
 }
