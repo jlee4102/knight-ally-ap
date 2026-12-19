@@ -489,7 +489,7 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
 
   <details class="fold" id="post" data-panel="post">
     <summary>Build the loot post</summary>
-    <p class="sub">For officers, after the Guild Dungeon run. Tick what came out of storage, set quantities, copy the post into Discord. Prices and auction minimums come from the rules, so they are never typed wrong.</p>
+    <p class="sub">For officers, after the Guild Dungeon run. Tick what came out of storage, set quantities, paste the rows into the <code>Bidding Item</code> tab. Prices and auction minimums come from the rules, so they are never typed wrong, and the bidding bot posts from the tab.</p>
 
     <div class="builder">
       <div class="drop" id="drop">
@@ -506,21 +506,13 @@ html{color-scheme:dark;background:#0e1017}body{margin:0}
         <div id="lots"></div>
       </div>
       <div class="out">
-        <label for="post-text" class="olbl">1 &middot; The Discord post</label>
-        <textarea id="post-text" spellcheck="false"></textarea>
-        <div class="out-bar">
-          <button type="button" class="btn go" id="copy-post">Copy post</button>
-          <button type="button" class="btn" id="reset-post">Clear all</button>
-          <span id="copy-note"></span>
-        </div>
-      </div>
-      <div class="out">
-        <label for="rows-text" class="olbl">2 &middot; Rows for <code>Bidding Item</code></label>
+        <label for="rows-text" class="olbl">Rows for <code>Bidding Item</code></label>
         <p class="rowhint">Copy, click the first empty cell under <code>Item</code>, paste. Tab-separated, so it lands in the right columns. Everything goes up as <code>Available</code>; the Discord bidding system fills in <code>Winner</code> and <code>Winning Bid</code>.</p>
         <textarea id="rows-text" spellcheck="false" style="min-height:120px"></textarea>
         <div class="out-bar">
           <button type="button" class="btn go" id="copy-rows">Copy rows</button>
           <button type="button" class="btn" id="copy-head">Copy header row</button>
+          <button type="button" class="btn" id="reset-post">Clear all</button>
           <span id="rows-note"></span>
         </div>
       </div>
@@ -879,60 +871,7 @@ function renderLots(){
 function refreshPost(){
   syncPicks();
   renderLots();
-  writePost();
   writeRows();
-}
-
-function writePost(){
-  const ta = document.getElementById('post-text');
-  if(!LOTS.length){
-    ta.value = '';
-    ta.placeholder = 'Tick an item above and the post writes itself.';
-    return;
-  }
-
-  const lines = LOTS.map(lot => ({lot, it: RULES.items[lot.i]}));
-  const fixed = lines.filter(l => l.it.method === 'fixed');
-  const bids  = lines.filter(l => l.it.method !== 'fixed');
-  const step  = RULES.auction_rules.default_bid_step;
-  const L = [];
-  L.push('**JOLLIBEE LOOT \u2014 ' + new Date().toLocaleDateString('en-GB', {day:'numeric', month:'long', year:'numeric'}) + '**');
-  L.push('Guild Dungeon run is done, storage is open. Check your AP on the site before you claim.');
-
-  // Each stack is listed on its own, so two stacks of the same thing can go to
-  // two different people instead of one person taking the lot.
-  const line = ({lot, it}) => {
-    const each = itemCost(it);
-    const total = each * lot.qty;
-    const many = lot.qty > 1;
-    if(it.method === 'fixed')
-      return '\u2022 ' + it.name + ' \u00d7' + lot.qty + ' \u2014 **' + fmt(total) + ' AP**'
-        + (many ? ' (' + each + (it.unit ? ' ' + it.unit : ' each') + ')' : '')
-        + (it.channel ? '  \u2192 #' + it.channel : '');
-    return '\u2022 ' + it.name + ' \u00d7' + lot.qty + ' \u2014 min **' + fmt(total) + ' AP**'
-      + (many ? ' (' + each + (it.unit ? ' ' + it.unit : ' each') + ')' : '')
-      + ', bids rise by ' + (it.bid_step || step)
-      + (it.channel ? '  \u2192 #' + it.channel : '');
-  };
-
-  if(fixed.length){
-    L.push('', '__Fixed price \u2014 first to claim with enough AP__');
-    for(const l of fixed) L.push(line(l));
-    L.push('Unclaimed after ' + RULES.fixed_price_rules.unclaimed_after_hours + ' h goes to the '
-      + RULES.fixed_price_rules.unclaimed_goes_to + '.');
-  }
-
-  if(bids.length){
-    L.push('', '__Auction \u2014 closes in ' + RULES.auction_rules.duration_hours + ' h__');
-    for(const l of bids) L.push(line(l));
-    L.push('Each stack is bid on separately. Highest bid wins and pays their own bid; '
-      + RULES.auction_rules.tiebreak + '. No bids: ' + RULES.auction_rules.no_bids + '.');
-  }
-
-  const left = leftoverLines();
-  if(left.length) L.push('', 'To the guild leader, too few for a lot: ' + left.join(', ') + '.');
-  L.push('', 'AP cannot be transferred. Balances: ' + location.origin + location.pathname);
-  ta.value = L.join('\n');
 }
 
 // Exactly the column order on the Bidding Item tab. The reader matches on header
@@ -1264,7 +1203,6 @@ function wireBuilder(){
     refreshPost();
     document.getElementById('ocr-note').hidden = true;
     document.getElementById('unknown').hidden = true;
-    document.getElementById('copy-note').textContent = '';
     document.getElementById('rows-note').textContent = '';
     writeRows([]);
   };
@@ -1324,8 +1262,6 @@ function wireBuilder(){
     const copy = copier(id, noteId, null, done);
     return e => needsCounts(noteId) ? null : copy(e);
   };
-  document.getElementById('copy-post').onclick =
-    guarded('post-text', 'copy-note', 'Copied. Paste it into Discord.');
   document.getElementById('copy-rows').onclick =
     guarded('rows-text', 'rows-note', 'Copied. Paste under the posted column.');
   document.getElementById('copy-head').onclick =

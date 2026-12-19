@@ -443,14 +443,6 @@ console.log('Copy that quotes the rules');
     /full week of activity must come to \*\*[\d,]+ AP\*\*/.test(readme), false);
   check('and it does not restate the scheduled-only figure either',
     /\*\*575 AP\*\*/.test(readme), false);
-
-  // The post told members half the no-bid rule: it stopped before the part
-  // that says the item then goes to the guild leader.
-  const post = grab("if(bids.length){", "const left =");
-  check('the no-bid line is read from the rules, not retyped',
-    /RULES\.auction_rules\.no_bids/.test(post), true);
-  check('and nothing restates it by hand',
-    /relists at the minimum as fixed price/.test(post), false);
 }
 
 
@@ -598,8 +590,7 @@ console.log('\nQuantities nobody set');
 // The button has to refuse, not warn: a warning beside a copy button is a
 // warning nobody reads.
 const wiring = grab('const needsCounts', 'document.getElementById(\'copy-head\')');
-check('the post button is guarded', /copy-post.*$/m.test(wiring) && /guarded\('post-text'/.test(wiring), true);
-check('the sheet rows button is guarded too', /guarded\('rows-text'/.test(wiring), true);
+check('the sheet rows button is guarded', /guarded\('rows-text'/.test(wiring), true);
 check('and the guard stops the copy rather than reporting it after',
   /needsCounts\(noteId\) \? null : copy/.test(wiring), true);
 
